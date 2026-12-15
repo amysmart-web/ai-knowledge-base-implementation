@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Knowledge Base Implementation: Retire Stale Sources</title>
+<meta name="description" content="Retire stale sources in a fictional AI knowledge base: one owner and one live revision per document, with a filled register and a retirement test.">
+<link rel="canonical" href="https://ai-knowledge-base-implementation.onrender.com/ai-knowledge-base-implementation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+</style>
+
+</head>
+<body>
+<main><article>
+<h1>AI Knowledge Base Implementation: Retire Stale Sources</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>An AI knowledge base implementation is only as trustworthy as its oldest document. In this exercise you will work through a fictional register, decide which copies stay searchable, and leave a retirement test that any reviewer can repeat.</p>
+<p>For background on retiring stale sources by giving each document one owner and one live revision, Paloren sets out <a href="https://paloren.ai">how it delivers AI projects</a> online.</p>
+<h2>A register with a duplicate problem</h2>
+<p>The scenario is invented. A facilities team feeds a searchable knowledge base from a shared drive. Three entries describe the same procedure for booking a meeting room after hours.</p>
+<table>
+<thead>
+<tr><th>Document</th><th>Revision date</th><th>Status flag</th><th>Owner</th><th>Searchable</th></tr>
+</thead>
+<tbody>
+<tr><td>After-hours room booking</td><td>March</td><td>none</td><td>none</td><td>yes</td></tr>
+<tr><td>After-hours room booking (copy)</td><td>July</td><td>none</td><td>none</td><td>yes</td></tr>
+<tr><td>Room booking, out of hours</td><td>October</td><td>none</td><td>none</td><td>yes</td></tr>
+</tbody>
+</table>
+<p>A reader asks "how do I book a room after six". The assistant could cite any of the three, and each says something slightly different about who approves the booking. There is no wrong answer to blame, because nothing marks a right one.</p>
+<h2>Decide the live revision</h2>
+<p>Work down the rows with three questions each time.</p>
+<ol>
+<li>Which text is correct today, as judged by the person who answers booking queries?</li>
+<li>Who will update it when the rule changes?</li>
+<li>Should the other copies be deleted, archived, or kept searchable with a pointer?</li>
+</ol>
+<p>For this register the October document is current. The facilities coordinator owns it. The March and July copies get archived and stay out of search, but each keeps a one-line redirect so an old bookmark lands somewhere useful.</p>
+<h2>The register after</h2>
+<table>
+<thead>
+<tr><th>Document</th><th>Revision date</th><th>Status flag</th><th>Owner</th><th>Searchable</th></tr>
+</thead>
+<tbody>
+<tr><td>After-hours room booking</td><td>March</td><td>archived, see October</td><td>Facilities coordinator</td><td>no</td></tr>
+<tr><td>After-hours room booking (copy)</td><td>July</td><td>archived, see October</td><td>Facilities coordinator</td><td>no</td></tr>
+<tr><td>Room booking, out of hours</td><td>October</td><td>live</td><td>Facilities coordinator</td><td>yes</td></tr>
+</tbody>
+</table>
+<p>Two columns did the work: the status flag, which a search layer can filter on, and the owner, which tells the next person who to ask. Without the flag, nothing could be excluded. Without the owner, the flag would go stale again.</p>
+<h2>The retirement test</h2>
+<p>Write the test before you retire anything, so you cannot adjust it to fit the result.</p>
+<pre><code>Query: "book a meeting room after six"
+Expected: result list shows the October document first
+Expected: no archived copy appears as a cited source
+Query: exact phrase copied from the March copy
+Expected: the answer points to the October document</code></pre>
+<p>Run it before the change to see it fail, then after to see it pass. The second query matters most. Readers who remember old wording will still use it, and the system must send them forward.</p>
+<h3>Pass conditions</h3>
+<ul>
+<li>The October document is the only source cited for both queries.</li>
+<li>The archived entries still resolve when opened directly, with a visible note naming the live revision.</li>
+<li>The owner column has an entry for every row, and none of them is a team mailbox with no named role.</li>
+</ul>
+<h2>A different case for the second run</h2>
+<p>Give a second reviewer a new set: two versions of an expenses form guide, one with a date but no status, one with a status but no date. Ask them to build the register, choose the live copy and write the retirement test without seeing your version. When both of you flag the same document as live, the method works. When you differ, compare which column each of you trusted, because that points to the rule you still need to write down, such as "date beats status".</p>
+<h2>Keep the evidence</h2>
+<p>Save the register before and after, the test text, and the result of each run. Next quarter the same test becomes your regression check when someone uploads another copy.</p>
+<h2>About Paloren</h2>
+<p>Paloren offers AI implementation, automation and CRM integration. Find the <a href="https://paloren.ai">publisher overview</a>.</p>
+</article></main>
+</body>
+</html>
