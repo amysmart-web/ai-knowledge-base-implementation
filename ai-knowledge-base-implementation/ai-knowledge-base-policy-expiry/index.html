@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Knowledge Base Policy Expiry: Test the Cutoff</title>
+<meta name="description" content="Build a policy expiry rehearsal with four timed queries and a checklist for deciding what an answer should cite on either side of a cutoff.">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+<link rel="canonical" href="https://ai-knowledge-base-implementation.onrender.com/ai-knowledge-base-policy-expiry/">
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Knowledge Base Policy Expiry: Test the Cutoff</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>AI knowledge base policy expiry is easiest to test around a real change in meaning. A fictional travel desk will retire a rule about submitting receipts. Rehearse the boundary with four requests, then decide when the assistant should cite the old rule, the replacement or neither.</p>
+<p>Paloren's website describes <a href="https://paloren.ai">its approach to AI integration</a> for readers testing policy expiry in a knowledge base.</p>
+</header>
+<h2>Agree which date controls the answer</h2>
+<p>Some questions concern a past claim. Others concern a booking somebody will make tomorrow. Decide whether the controlling event is booking, expense or submission, and record that decision with the content owner. In this fictional policy, travel date determines which receipt requirement applies. Publication date has a different function. It determines when the replacement text becomes visible.</p>
+<p>Set the old revision P12 to cover travel through 30 September and the new revision P13 to cover travel from 1 October. The replacement text can be visible as a future rule before then. Use the same calendar convention in the source files, the test program and the operator notes. If someone imports both dates as midnight without a timezone, get agreement on which local calendar the travel team uses before judging outcomes.</p>
+<h2>Run a rehearsal around midnight</h2>
+<p>The revision changes which identifier must accompany a receipt. P12 asks for the trip number. P13 asks for the claim reference. Keep those details deliberately incompatible so a blended answer is easy to spot.</p>
+<table>
+<thead>
+<tr><th>Question arrives</th><th>Proposed travel date</th><th>Expected answer evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>30 September at 16:00</td><td>30 September</td><td>P12 and trip number</td></tr>
+<tr><td>30 September at 16:05</td><td>2 October</td><td>P13 and claim reference, described as upcoming</td></tr>
+<tr><td>1 October at 09:00</td><td>29 September</td><td>P12 and trip number, described as the historical rule</td></tr>
+<tr><td>1 October at 09:10</td><td>Omitted</td><td>A request for the travel date before giving either rule</td></tr>
+</tbody>
+</table>
+<p>Record the source identifier and the sentence about receipts separately. In the example, a reply can link to P12 while accidentally applying the claim reference from P13. The case fails in that situation. Ask a content owner to read the reply as a traveller would and tell you which identifier they would actually use.</p>
+<section class="panel takeaways">
+<h2>Keep historical sources available to the right requests</h2>
+<p>Archive P12 in a state the assistant can retrieve for historical queries. In the rehearsal, an old receipt question should still find the archived revision. A general query without a travel date should prompt for clarification. If your publishing tool uses a single current flag, check whether you can expose historical revisions alongside an explicit effective period. Keep the test focused on results rather than the presence of a checkbox.</p>
+<p>Try a query where the traveller confuses submission date with travel date. For example, a claim submitted on 3 October for travel on 29 September should still receive P12. If your rule owner changes which date controls, update the sample questions together with the source metadata. An editorial fix to wording alone will leave the boundary cases unclear.</p>
+</section>
+<section class="panel action">
+<h2>Run the four cases again after the update</h2>
+<p>Make a local test note with the controlling date field, the two effective periods and a link to each staged revision. Give the note to a reviewer who did not publish the replacement. They should be able to resolve all four questions from the stated rule. Save their expected results before updating the index, then record what the assistant served and which version it cited. Any mixed requirement or unexplained fallback holds the change for review.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI strategy and implementation support</a>.</p>
+</article></main>
+</body>
+</html>
