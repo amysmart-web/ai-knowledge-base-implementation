@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Knowledge Owner Assignment: Name a Reviewer</title>
+<meta name="description" content="Assign review ownership for four fictional knowledge articles and test who can decide what to do when a policy changes or an owner leaves.">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+<link rel="canonical" href="https://ai-knowledge-base-implementation.onrender.com/ai-knowledge-owner-assignment/">
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Knowledge Owner Assignment: Name a Reviewer</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>AI knowledge owner assignment makes it possible to review the content an assistant serves when a policy changes. This exercise asks a fictional support group to name a decision owner for four articles. It also checks who can keep the review queue moving when somebody leaves.</p>
+<p>When assigning maintenance responsibility in an AI knowledge base, see Paloren's website for <a href="https://paloren.ai">its implementation services</a>.</p>
+</header>
+<h2>Distinguish the editor from the decision owner</h2>
+<p>The person who last edited an article can often fix a typo or format a new heading. The decision owner establishes what the article should say and resolves disputes about the underlying process. For an internal knowledge base those responsibilities sometimes belong to different roles. Record each explicitly so a pending update can reach somebody who understands the business decision.</p>
+<p>In the fictional support group, the central editor has access to every article. Team leads own policy for their own services. A new search experience pulls articles from both sources. During the drill, an assistant retrieves a legitimate source which contains outdated advice. The support worker needs to flag the source article and know which service lead can decide how to correct it.</p>
+<h2>Fill a fictional ownership ledger</h2>
+<table>
+<thead>
+<tr><th>Article</th><th>Policy decision owner</th><th>Editor's next action</th></tr>
+</thead>
+<tbody>
+<tr><td>Booking a test device</td><td>Equipment desk lead</td><td>Send a proposed wording change to the desk lead</td></tr>
+<tr><td>Returning borrowed display equipment</td><td>Facilities duty lead</td><td>Ask the duty lead to reconcile a changed return checkpoint</td></tr>
+<tr><td>Arranging a late delivery</td><td>Dispatch manager</td><td>Hold a draft revision while the timing rule is confirmed</td></tr>
+<tr><td>Viewing an internal training recording</td><td>Learning operations lead</td><td>Recheck access instructions with learning operations</td></tr>
+</tbody>
+</table>
+<p>Give each entry a default deputy role and one next review date. In this example the booking article's owner changes departments before the first review. The editor sends the open item to the equipment desk deputy. The deputy can decide whether the existing booking wording remains valid, because the service owner had explicitly assigned that responsibility when the ledger was created.</p>
+<p>Stage a case where responsibility is genuinely disputed. Both dispatch and facilities believe the other is responsible for a delivery to a temporary room. Give them the original policy and ask who controls the pending action. If they cannot decide at the initial review, put the article into an escalation queue with a decision date. Record the status so the search team knows the advice has an active correction.</p>
+<section class="panel takeaways">
+<h2>Test what happens outside normal ownership</h2>
+<p>Try posting a staged change using the ordinary editing workflow. Ask an observer to locate the source, the current owner and the reviewer without referring to a meeting note. Log whether the editor can see that the decision owner accepted the wording. Then simulate a holiday and ask the deputy to take over. Permissions, instructions and policy authority all matter.</p>
+<p>Tell the editor what to do when an article has no confirmed owner. The team may pause new advice and direct internal readers to the service desk while the owner is identified. If historical information remains visible, record which task it serves and who can remove it. Work through one example so the next editor has a specific process to follow.</p>
+</section>
+<section class="panel action">
+<h2>Give the support desk a current contact route</h2>
+<p>Record article identifier, decision role, editing role, deputy and next review time. Ask someone on the support desk to raise a staged correction for one of the four entries. The exercise passes when the issue reaches the appropriate role and a replacement reviewer can see the same evidence without relying on the last editor's availability.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation and integration support</a>.</p>
+</article></main>
+</body>
+</html>
