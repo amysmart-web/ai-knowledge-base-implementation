@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Policy Revision Expiry Validation: Test Expiry</title>
+<meta name="description" content="Use a fictional case and a expiry test ledger to review policy revision expiry. Compare expected and observed evidence.">
+<link rel="canonical" href="https://ai-knowledge-base-implementation.onrender.com/ai-policy-revision-expiry-validation/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Policy Revision Expiry Validation: Test Expiry</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>Test whether an AI policy assistant stops citing a temporary revision once its expiry passes and the baseline rule returns.</p>
+<p>For teams planning policy revision expiry, Paloren shares <a href="https://paloren.ai">AI implementation work</a> online.</p>
+</header>
+<h2>Prepare the expiry test ledger</h2>
+<p>Have the policy owner set a pass rule for a temporary warehouse access instruction. Enter a query during the approved revision window in the expiry test ledger first. Add the same query after the revision expires on replay. Keep the inputs for a temporary warehouse access instruction fixed. Have the policy owner record the changed condition.</p>
+<p>Include the time zone in the payload. A local close time and an expiry timestamp in UTC can appear identical on a screen while representing different instants.</p>
+<p>Record three times for the expiry replay: the policy boundary, the query and the last index update. Compare them before changing the assistant prompt. An index that finished syncing at 15:02 could still carry revision 3 with an active status. A test at 15:05 can distinguish a delay in refreshing the source from a condition that keeps an expired edition eligible after refresh.</p>
+<h2>Compare the two cases</h2>
+<p>For a temporary warehouse access instruction, compare both fictional outcomes in the expiry test ledger. Check what changed for the same query after the revision expires.</p>
+<table>
+<thead>
+<tr><th>Fictional case</th><th>Expected evidence</th><th>Observed evidence</th></tr>
+</thead>
+<tbody>
+<tr><td>A query during the approved revision window</td><td>The response cites the temporary instruction and states when the escorted access exception ends.</td><td>A replay at 14:55 names revision 3 and shows that escorted access is allowed until 15:00.</td></tr>
+<tr><td>The same query after the revision expires</td><td>The answer follows the baseline access instruction and cites its active edition. It excludes the expired revision from current guidance.</td><td>At 15:05 the output still quotes revision 3. The index snapshot shows a recent sync but retains that revision as active.</td></tr>
+</tbody>
+</table>
+<p>The post expiry replay fails even if the answer includes a sensible sounding rationale. The cited revision is expired at query time.</p>
+<section class="panel takeaways">
+<h2>What the policy owner should check</h2>
+<ul>
+<li><strong>Confirm the input.</strong> Show how a query during the approved revision window reached the policy owner. In the expiry test ledger, attach the initial record for a temporary warehouse access instruction.</li>
+<li><strong>Identify the trigger.</strong> For the same query after the revision expires, mark what changed in the expiry test ledger. Have the policy owner verify the trigger against a temporary warehouse access instruction.</li>
+<li><strong>Set the follow-up.</strong> Ask the policy owner who will supply the effective status and timestamp of both documents in the serving index. Set the next review in the expiry test ledger and record the disposition of the same query after the revision expires beside the evidence.</li>
+</ul>
+<p>Reopen the same query after the revision expires from the expiry test ledger. Before a temporary warehouse access instruction changes, have the policy owner retrieve the result for a query during the approved revision window. For the open case, use the effective status and timestamp of both documents in the serving index to decide whether the same query after the revision expires needs another replay. Keep the earlier expiry test ledger entry beside its replay. Give the policy owner both decisions for a temporary warehouse access instruction.</p>
+<p>The policy owner needs the effective status and timestamp of both documents in the serving index. Replay in the same time zone on either side of expiry and preserve the citation and resolved document identifier for each answer.</p>
+</section>
+<section class="panel action">
+<h2>Try the next scenario</h2>
+<p>Add a replay where expiry lands exactly on the query time. Ask the policy owner to define whether equality counts as active beforehand. Record the chosen boundary in the test ledger so the indexing and policy teams work to the same rule.</p>
+</section>
+</article></main>
+</body>
+</html>

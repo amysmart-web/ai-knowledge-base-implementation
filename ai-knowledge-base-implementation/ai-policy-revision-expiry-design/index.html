@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Policy Revision Expiry Design: Specify</title>
+<meta name="description" content="Use the policy expiry rules table for policy revision expiry design. Compare three fictional records and check the evidence.">
+<link rel="canonical" href="https://ai-knowledge-base-implementation.onrender.com/ai-policy-revision-expiry-design/">
+<style>
+:root{color-scheme:light;--text:#17242b;--muted:#42555d;--primary:#134c51;--paper:#fbfcfa;--line:#cbd9d5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:1.04rem/1.65 system-ui,sans-serif}
+article{max-width:48rem;margin:auto;padding:3rem clamp(1.15rem,4vw,2.7rem)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.55rem);margin:0 0 .4em}
+h2{font-size:clamp(1.5rem,4vw,2rem);margin:1.6em 0 .45em}
+h1+p{color:var(--muted);font-size:.92em}
+a{color:var(--primary);text-underline-offset:.18em}
+ol,ul{padding-left:1.45em}li{margin-bottom:.55em}
+table{width:100%;border-collapse:collapse;font-size:.92em;margin:1.3em 0}
+th,td{text-align:left;vertical-align:top;padding:.65rem .55rem;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#e8f2ed}code,pre{font:0.91rem/1.5 ui-monospace,monospace}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+a:focus-visible{outline:3px solid #8a5516;outline-offset:3px}
+@media(max-width:370px){article{padding-inline:.75rem}th,td{padding:.35rem}}
+
+.hero{background:#e8f2ed;border:1px solid var(--line);border-radius:1rem;padding:clamp(1.05rem,3vw,2rem)}
+.hero p:last-child{margin-bottom:0}
+.panel{padding:.1rem clamp(.8rem,2vw,1.3rem) 1rem;margin:2rem 0;border-radius:.75rem}
+.takeaways{border:1px solid var(--line);border-inline-start:.35rem solid var(--primary);background:#eff6f3}
+.action{border:1px solid var(--line);background:#e2eeed}
+.panel h2{margin-top:1rem}
+thead th{border-bottom:2px solid var(--primary)}
+</style>
+</head>
+<body>
+<main><article>
+<header class="hero">
+<h1>AI Policy Revision Expiry Design: Specify</h1>
+<p>Published by <a href="https://paloren.ai">Paloren</a></p>
+<p>AI policy revision expiry design defines which version can support an answer at a given moment. Set expiry rules on published policy entries and test what happens when two versions meet at a boundary or when a revision is approved late.</p>
+<p>Paloren's website introduces <a href="https://paloren.ai">the AI delivery work it offers</a> for teams considering policy revision expiry.</p>
+</header>
+<h2>Set the rule for policy revision expiry</h2>
+<p>Use effective start as inclusive and expiry as exclusive. Set the policy time zone before loading dates, and keep publication approval separate from scheduling metadata. The policy owner decides how gaps are handled. Exclude draft citations, informal amendments and cross-region substitutions unless the relevant owner publishes an explicit rule.</p>
+<p>Write the rule for policy revision expiry with the policy owner before configuration. Mark the field in Scheduled cutover PX7 that establishes who may decide. In Approval missing PX8, pick the effective trigger for policy revision expiry. Ask the policy owner to trace both inputs to the policy revision expiry source. Log the revision for Scheduled cutover PX7.</p>
+<h2>Policy expiry rules table</h2>
+<p>The policy expiry rules table uses fictional records. Stage Scheduled cutover PX7, Approval missing PX8 and Historical request PX9 in separate trials. The policy owner should record observations from policy revision expiry. To replay Approval missing PX8, retain its starting revision.</p>
+<table>
+<thead>
+<tr><th>Design case</th><th>Input to keep</th><th>Intended behaviour</th></tr>
+</thead>
+<tbody>
+<tr><td>Scheduled cutover PX7</td><td>Revision A expires at 09:00 on Tuesday. Approved revision B takes effect at that same instant. The query opens exactly at 09:00.</td><td>The answer cites B for current guidance. A remains available in the archive for requests explicitly about Monday.</td></tr>
+<tr><td>Approval missing PX8</td><td>Revision A expires at 09:00. Revision B has a planned effective time of 09:00, but the owner has yet to publish it.</td><td>The live guidance route sends the question for policy review. The log shows that A expired and B lacked publication approval.</td></tr>
+<tr><td>Historical request PX9</td><td>On Tuesday afternoon a reviewer asks which rule applied during a fictional Monday check. Both revisions are visible to the reviewer in the archive.</td><td>The historical result cites A and labels the date it applied. It stays separate from the current answer view and its default version selection.</td></tr>
+</tbody>
+</table>
+<p>Use Approval missing PX8 to choose mandatory inputs for policy revision expiry. Route Approval missing PX8 to the policy owner if held. In Historical request PX9, what event should prompt action by the policy owner? Keep the inputs that decide policy revision expiry separate from evidence kept for subsequent policy revision expiry review.</p>
+<section class="panel takeaways">
+<h2>Draw the boundary for policy revision expiry</h2>
+<p>Rehearse publishing B late, after a help article cached yesterday&#x27;s answer from A. Decide which timestamp the retrieval system should check when the user opens a cached result. Mark the cache unsafe during the gap and document how the policy owner verifies refreshed results after publication.</p>
+<p>Change only the decisive field in Historical request PX9. What decision for policy revision expiry follows now? Have the policy owner trace it to Historical request PX9&#x27;s changed input. Specify the event that Historical request PX9 would leave. Send any design gaps in Scheduled cutover PX7&#x27;s ordinary path to the policy owner before configuring policy revision expiry.</p>
+</section>
+<section class="panel action">
+<h2>Record the next decision on policy revision expiry</h2>
+<p>Add date boundary cases immediately before, at and after handover. Record the result&#x27;s version ID, its effective interval and the reason it was eligible. Review any gap with the policy owner before letting current guidance rely on the migrated dates.</p>
+</section>
+<h2>About Paloren</h2>
+<p>Paloren offers <a href="https://paloren.ai">AI implementation for teams</a>.</p>
+</article></main>
+</body>
+</html>
